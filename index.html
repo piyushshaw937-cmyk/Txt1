@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Get Key Generated | ALPHA X MODZ</title>
+    <title>Get Key Generated | ALPHA X MODZ</title>
     <style>
         :root {
             --bg: #0b0817;
@@ -50,7 +50,6 @@
             display: none;
         }
 
-        /* Animations */
         @keyframes spinClockwise {
             from { transform: rotate(0deg); }
             to { transform: rotate(360deg); }
@@ -112,7 +111,6 @@
             50% { border-color: rgba(36, 210, 230, 0.95); }
         }
 
-        /* Top Header Bar */
         .topbar {
             display: flex;
             align-items: center;
@@ -209,7 +207,6 @@
             animation: pulseGlow 1.8s ease-in-out infinite;
         }
 
-        /* Center Animated Emblem */
         .hero-emblem-wrap {
             width: 124px;
             height: 124px;
@@ -274,7 +271,6 @@
             animation: fadeUpIn 0.55s ease 0.12s both;
         }
 
-        /* Main Card */
         .card {
             background: var(--card);
             border: 1px solid var(--border);
@@ -444,7 +440,6 @@
             word-break: break-all;
         }
 
-        /* Animated Gradient Primary Button */
         .btn-primary {
             position: relative;
             overflow: hidden;
@@ -568,7 +563,6 @@
             font-weight: 700;
         }
 
-        /* Bypass Card */
         .error-card {
             margin-top: 48px;
             background: var(--error-bg);
@@ -648,7 +642,7 @@
         </div>
 
         <h1>Access <span>Unlocked</span></h1>
-        <p class="subtitle">Your 5-hour license key is ready.</p>
+        <p class="subtitle">Your 24-hour license key is ready.</p>
 
         <div class="card">
             <div class="badge-top">
@@ -658,7 +652,7 @@
 
             <h2>Generation Success!</h2>
             <p class="card-desc">
-                Your secure ALPHA X MODZ access key has been generated. Valid for 5 hours on your current session.
+                Your secure ALPHA X MODZ access key has been generated. Valid for 24 hours on your current session.
             </p>
 
             <div class="ip-pill">
@@ -671,11 +665,11 @@
             <div class="info-grid">
                 <div class="info-box">
                     <div class="info-label">SECURITY</div>
-                    <div class="info-value">IP LOCKED</div>
+                    <div class="info-value">SESSION LOCKED</div>
                 </div>
                 <div class="info-box">
                     <div class="info-label">TIME LEFT</div>
-                    <div class="info-value" id="countdownText">05:00:00</div>
+                    <div class="info-value" id="countdownText">24:00:00</div>
                 </div>
             </div>
 
@@ -708,7 +702,7 @@
                 SUBSCRIBE ON YOUTUBE
             </a>
 
-            <div class="card-footer-note">• 5 HOUR KEY • SECURE KEY SYSTEM</div>
+            <div class="card-footer-note">• 24 HOUR KEY • SECURE KEY SYSTEM</div>
         </div>
     </div>
 
@@ -717,7 +711,7 @@
             <div class="error-icon">🚫</div>
             <div class="error-title">Access Denied</div>
             <p style="color:#c5a8b8; font-size:14px; line-height:1.55; margin:0;">
-                Direct access is not allowed. Please complete the official steps to generate your 5-hour key.
+                Direct access is not allowed. Please complete the official steps to generate your 24-hour key.
             </p>
             <button class="btn-red" onclick="location.href='steps.html'">RETURN TO STEPS</button>
         </div>
@@ -728,21 +722,18 @@
 
 <script>
     const ALLOWED_REFERRERS = ["earnlinks.io", "lootdest.org", "steps.html"];
-    const FIVE_HOURS_MS = 5 * 60 * 60 * 1000;
+    const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
     let isKeyReady = false;
-    let currentIP = null;
-    let currentBlock = null;
     let countdownInterval = null;
 
-    // Ambient Background Music (Web Audio API)
     let audioCtx = null;
     let musicInterval = null;
     let isMusicPlaying = false;
     const AMBIENT_CHORDS = [
-        [146.83, 220.00, 261.63], // Dm7
-        [130.81, 196.00, 246.94], // Cmaj7
-        [116.54, 174.61, 220.00], // Bbmaj7
-        [110.00, 164.81, 220.00]  // Am
+        [146.83, 220.00, 261.63],
+        [130.81, 196.00, 246.94],
+        [116.54, 174.61, 220.00],
+        [110.00, 164.81, 220.00]
     ];
     let chordIndex = 0;
 
@@ -834,15 +825,16 @@
             if (!res.ok) throw new Error("Primary IP lookup failed");
             const data = await res.json();
             if (data && data.ip) return data.ip;
-        } catch (_) {
-            // Fallback IP API
-        }
+        } catch (_) {}
 
-        const fallbackRes = await fetch("https://ipwho.is/", { cache: "no-store" });
-        if (!fallbackRes.ok) throw new Error("Fallback IP lookup failed");
-        const fallbackData = await fallbackRes.json();
-        if (!fallbackData || !fallbackData.ip) throw new Error("Invalid IP response");
-        return fallbackData.ip;
+        try {
+            const fallbackRes = await fetch("https://ipwho.is/", { cache: "no-store" });
+            if (!fallbackRes.ok) throw new Error("Fallback IP lookup failed");
+            const fallbackData = await fallbackRes.json();
+            if (fallbackData && fallbackData.ip) return fallbackData.ip;
+        } catch (_) {}
+
+        return "SECURED-IP";
     }
 
     function formatIstExpiry(expiryMs) {
@@ -866,13 +858,10 @@
         return [hrs, mins, secs].map((n) => String(n).padStart(2, "0")).join(":");
     }
 
-    function buildFiveHourKey(ip, timestampMs = Date.now()) {
-        const fiveHourBlock = Math.floor(timestampMs / FIVE_HOURS_MS);
-        const day = Math.floor(timestampMs / 86400000);
-        const digitsOnly = ip.replace(/\D/g, "") || "100000";
-        const ipSeed = parseInt(digitsOnly.substring(0, 6), 10);
-
-        let seed = ipSeed + day + fiveHourBlock + 2026;
+    function buildTwentyFourHourKey(timestampMs = Date.now()) {
+        const dayBlock = Math.floor(timestampMs / TWENTY_FOUR_HOURS_MS);
+        const randomSalt = Math.floor(Math.random() * 900000) + 100000;
+        let seed = randomSalt + dayBlock + 2026;
 
         function rnd() {
             const x = Math.sin(seed++) * 10000;
@@ -894,7 +883,7 @@
         return "ALPHA-" + segments.join("-");
     }
 
-    function startFiveHourCountdown() {
+    function startCountdown(expiryMs) {
         if (countdownInterval) clearInterval(countdownInterval);
 
         const countdownEl = document.getElementById("countdownText");
@@ -902,18 +891,18 @@
 
         function tick() {
             const now = Date.now();
-            const block = Math.floor(now / FIVE_HOURS_MS);
-            const cycleStart = block * FIVE_HOURS_MS;
-            const expiryMs = cycleStart + FIVE_HOURS_MS;
             const remainingMs = expiryMs - now;
+
+            if (remainingMs <= 0) {
+                clearInterval(countdownInterval);
+                localStorage.removeItem("alpha_x_key_24h");
+                localStorage.removeItem("alpha_x_expiry_24h");
+                generateLockedKey();
+                return;
+            }
 
             countdownEl.innerText = formatHMS(remainingMs);
             expiresEl.innerText = formatIstExpiry(expiryMs);
-
-            if (currentIP && currentBlock !== null && block !== currentBlock) {
-                currentBlock = block;
-                document.getElementById("finalKey").innerText = buildFiveHourKey(currentIP, now);
-            }
         }
 
         tick();
@@ -923,36 +912,39 @@
     async function generateLockedKey() {
         const keyEl = document.getElementById("finalKey");
         const ipEl = document.getElementById("ipText");
-        const expiresEl = document.getElementById("expiresText");
-        const countdownEl = document.getElementById("countdownText");
         const copyBtn = document.getElementById("copyBtn");
 
         isKeyReady = false;
         copyBtn.disabled = true;
         keyEl.innerText = "FETCHING KEY...";
         ipEl.innerText = "FETCHING...";
-        countdownEl.innerText = "05:00:00";
 
-        try {
-            const ip = await fetchPublicIP();
-            const now = Date.now();
-            const block = Math.floor(now / FIVE_HOURS_MS);
+        const ip = await fetchPublicIP();
+        ipEl.innerText = ip;
 
-            currentIP = ip;
-            currentBlock = block;
+        const now = Date.now();
+        const savedKey = localStorage.getItem("alpha_x_key_24h");
+        const savedExpiry = localStorage.getItem("alpha_x_expiry_24h");
 
-            ipEl.innerText = ip;
-            keyEl.innerText = buildFiveHourKey(ip, now);
-            startFiveHourCountdown();
-
+        if (savedKey && savedExpiry && now < parseInt(savedExpiry, 10)) {
+            keyEl.innerText = savedKey;
+            startCountdown(parseInt(savedExpiry, 10));
             isKeyReady = true;
             copyBtn.disabled = false;
-        } catch (_) {
-            ipEl.innerText = "OFFLINE";
-            keyEl.innerText = "CONNECT TO INTERNET";
-            expiresEl.innerText = "EXPIRES: UNAVAILABLE";
-            countdownEl.innerText = "00:00:00";
+            return;
         }
+
+        const newKey = buildTwentyFourHourKey(now);
+        const newExpiry = now + TWENTY_FOUR_HOURS_MS;
+
+        localStorage.setItem("alpha_x_key_24h", newKey);
+        localStorage.setItem("alpha_x_expiry_24h", newExpiry);
+
+        keyEl.innerText = newKey;
+        startCountdown(newExpiry);
+
+        isKeyReady = true;
+        copyBtn.disabled = false;
     }
 
     async function copyKey() {
