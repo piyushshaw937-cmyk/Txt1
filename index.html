@@ -3,23 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Key Generated | Alpha X Modz</title>
+    <title>Key Generated | ALPHA X MODZ</title>
     <style>
         :root {
-            --bg: #0c0917;
-            --bg-glow: #18102d;
-            --card: #1d1530;
-            --card-elevated: #23193a;
-            --card-border: #352754;
-            --text: #f7f8fc;
-            --muted: #9e9bb5;
-            --cyan: #24d2e6;
-            --violet: #7b6ef6;
-            --gradient: linear-gradient(90deg, #7b6ef6 0%, #24d2e6 100%);
-            --cyan-glow: rgba(36, 210, 230, 0.22);
-            --error: #ff5c77;
-            --error-bg: #22101d;
-            --error-border: #592036;
+            --bg: #070602;
+            --bg-top: #231b04;
+            --card: rgba(19, 15, 4, 0.92);
+            --card-soft: rgba(27, 21, 6, 0.88);
+            --border: rgba(245, 196, 24, 0.24);
+            --border-bright: rgba(245, 196, 24, 0.55);
+            --gold: #f5c418;
+            --gold-bright: #ffd52e;
+            --gold-dim: rgba(245, 196, 24, 0.14);
+            --text: #f7f4e8;
+            --muted: #a69d82;
+            --error: #ff5555;
+            --error-bg: rgba(34, 10, 10, 0.94);
+            --error-border: rgba(255, 85, 85, 0.4);
         }
 
         * {
@@ -27,22 +27,21 @@
         }
 
         body {
-            background: radial-gradient(circle at 50% 0%, var(--bg-glow) 0%, var(--bg) 62%);
+            margin: 0;
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 50% 0%, var(--bg-top) 0%, transparent 48%),
+                linear-gradient(180deg, #100c02 0%, var(--bg) 55%, #040301 100%);
             color: var(--text);
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             display: flex;
             justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 20px;
+            padding: 16px 14px 36px;
         }
 
         .container {
             width: 100%;
-            max-width: 410px;
-            text-align: center;
-            margin-top: 40px;
+            max-width: 420px;
         }
 
         #mainContainer,
@@ -50,210 +49,370 @@
             display: none;
         }
 
+        /* Top Header Bar */
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 14px;
+            border-radius: 18px;
+            background: rgba(22, 17, 5, 0.85);
+            border: 1px solid var(--border);
+            margin-bottom: 24px;
+        }
+
+        .brand-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mini-logo {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 1px solid var(--border-bright);
+            background: #141005;
+        }
+
+        .brand-name {
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text);
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.9px;
+            color: var(--gold);
+            background: rgba(245, 196, 24, 0.08);
+            border: 1px solid var(--border);
+        }
+
+        .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--gold);
+            box-shadow: 0 0 8px var(--gold);
+        }
+
+        /* Center Emblem */
+        .hero-emblem-wrap {
+            width: 118px;
+            height: 118px;
+            margin: 0 auto 18px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            border-top-color: var(--gold);
+            border-right-color: rgba(245, 196, 24, 0.45);
+            border-bottom-color: var(--gold);
+            box-shadow: 0 0 28px rgba(245, 196, 24, 0.14);
+        }
+
+        .hero-ring-inner {
+            position: absolute;
+            inset: 8px;
+            border-radius: 50%;
+            border: 1px solid rgba(245, 196, 24, 0.2);
+        }
+
+        .hero-logo {
+            width: 86px;
+            height: 86px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #141005;
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            margin: 0 0 6px;
+            text-align: center;
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: -0.4px;
+        }
+
+        h1 span {
+            color: var(--gold-bright);
+        }
+
+        .subtitle {
+            margin: 0 0 22px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* Main Card */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 26px;
+            padding: 24px 18px 22px;
+            box-shadow: 0 20px 55px rgba(0, 0, 0, 0.75);
+            text-align: center;
+        }
+
+        .badge-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            background: rgba(245, 196, 24, 0.08);
+            border: 1px solid var(--border);
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            margin-bottom: 14px;
+        }
+
+        h2 {
+            margin: 0 0 10px;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--gold-bright);
+        }
+
+        .card-desc {
+            margin: 0 auto 18px;
+            max-width: 340px;
+            font-size: 13.5px;
+            line-height: 1.55;
+            color: var(--muted);
+        }
+
+        .ip-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(245, 196, 24, 0.22);
+            font-size: 12px;
+            letter-spacing: 1px;
+            color: var(--muted);
+            margin-bottom: 18px;
+        }
+
+        .ip-pill strong {
+            color: var(--text);
+            font-family: "Courier New", monospace;
+            font-weight: 700;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 16px;
+            text-align: left;
+        }
+
+        .info-box {
+            background: var(--card-soft);
+            border: 1px solid rgba(245, 196, 24, 0.16);
+            border-radius: 16px;
+            padding: 13px 14px;
+        }
+
+        .info-label {
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 1.1px;
+            color: var(--muted);
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .info-value {
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            color: var(--gold);
+            text-transform: uppercase;
+        }
+
+        .expires-line {
+            font-family: "Courier New", monospace;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            color: var(--gold);
+            margin: 14px 0 10px;
+        }
+
+        .key-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--muted);
+            padding: 0 4px 6px;
+            text-transform: uppercase;
+        }
+
+        .key-header .secure-tag {
+            color: var(--gold);
+        }
+
+        .key-box {
+            background: #090702;
+            border: 1px dashed var(--border-bright);
+            border-radius: 18px;
+            padding: 20px 14px;
+            min-height: 66px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        #finalKey {
+            font-family: "Courier New", monospace;
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: var(--gold-bright);
+            word-break: break-all;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 16px;
+            background: linear-gradient(180deg, #ffd838 0%, #eab308 100%);
+            color: #0b0801;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 10px 26px rgba(245, 196, 24, 0.24);
+            transition: transform 0.18s ease, filter 0.18s ease;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-1px);
+            filter: brightness(1.05);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .btn-outline {
+            width: 100%;
+            margin-top: 10px;
+            padding: 15px 16px;
+            border-radius: 16px;
+            background: rgba(34, 27, 8, 0.85);
+            border: 1px solid rgba(245, 196, 24, 0.24);
+            color: var(--text);
+            font-size: 13.5px;
+            font-weight: 800;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            transition: border-color 0.18s ease, background-color 0.18s ease;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--gold);
+            background: rgba(45, 35, 10, 0.95);
+        }
+
+        .btn-outline svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+
+        .card-footer-note {
+            margin-top: 16px;
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: #7d755c;
+            text-transform: uppercase;
+        }
+
+        .page-footer {
+            margin-top: 24px;
+            text-align: center;
+            font-size: 11px;
+            letter-spacing: 1.6px;
+            color: #5c5540;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        /* Bypass Card */
         .error-card {
+            margin-top: 48px;
             background: var(--error-bg);
             border: 1px solid var(--error-border);
             border-radius: 26px;
-            padding: 36px 26px;
-            box-shadow: 0 14px 40px rgba(255, 92, 119, 0.14);
+            padding: 36px 24px;
+            text-align: center;
         }
 
         .error-icon {
             font-size: 46px;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
 
         .error-title {
             color: var(--error);
             font-size: 22px;
-            font-weight: 700;
-            margin-bottom: 12px;
-        }
-
-        .key-icon {
-            background: var(--card-elevated);
-            width: 84px;
-            height: 84px;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin: -46px auto 14px;
-            border: 2px solid var(--cyan);
-            overflow: hidden;
-            box-shadow: 0 0 26px var(--cyan-glow);
-            position: relative;
-            z-index: 10;
-        }
-
-        .key-icon img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        @media (min-width: 768px) {
-            .container {
-                max-width: 440px;
-            }
-            .key-icon {
-                width: 104px;
-                height: 104px;
-                margin: -52px auto 16px;
-            }
-        }
-
-        .badge {
-            display: inline-block;
-            padding: 5px 14px;
-            border-radius: 999px;
-            background: rgba(123, 110, 246, 0.14);
-            border: 1px solid rgba(123, 110, 246, 0.35);
-            color: var(--cyan);
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 1.2px;
+            font-weight: 800;
             margin-bottom: 10px;
         }
 
-        h1 {
-            font-size: 26px;
-            font-weight: 800;
-            margin: 0 0 6px;
-            letter-spacing: -0.3px;
-        }
-
-        h1 span {
-            color: var(--cyan);
-        }
-
-        .subtitle {
-            color: var(--muted);
-            font-size: 14px;
-            margin: 0 0 28px;
-        }
-
-        .card {
-            background: var(--card);
-            border: 1px solid var(--card-border);
-            border-radius: 26px;
-            padding: 36px 24px 26px;
-            text-align: center;
-            box-shadow: 0 18px 50px rgba(5, 3, 12, 0.75);
-            position: relative;
-        }
-
-        h2 {
-            font-size: 20px;
-            margin: 0 0 10px;
-            color: var(--cyan);
-            font-weight: 700;
-        }
-
-        .card-p {
-            color: var(--muted);
-            font-size: 13.5px;
-            line-height: 1.55;
-            margin: 0 0 22px;
-        }
-
-        .key-box {
-            background: #120d21;
-            padding: 20px 14px;
-            border-radius: 16px;
-            border: 1px dashed var(--cyan);
-            margin-bottom: 14px;
-            min-height: 66px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: inset 0 0 18px rgba(36, 210, 230, 0.08);
-        }
-
-        #finalKey {
-            color: var(--cyan);
-            font-family: "Courier New", monospace;
-            font-size: 18px;
-            font-weight: 700;
-            letter-spacing: 1px;
-            word-break: break-all;
-        }
-
-        .meta-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 12px;
-            color: var(--muted);
-            margin-bottom: 20px;
-            padding: 0 4px;
-        }
-
-        #expiryStatus {
-            color: var(--cyan);
-            font-weight: 600;
-        }
-
-        .btn {
+        .btn-red {
+            margin-top: 20px;
             width: 100%;
-            padding: 16px;
-            background: var(--gradient);
-            color: #090714;
+            padding: 15px;
             border: none;
             border-radius: 14px;
-            font-size: 15px;
-            font-weight: 800;
-            cursor: pointer;
-            transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .btn:hover:not(:disabled) {
-            transform: translateY(-1px);
-            filter: brightness(1.06);
-            box-shadow: 0 10px 26px var(--cyan-glow);
-        }
-
-        .btn:disabled {
-            opacity: 0.55;
-            cursor: not-allowed;
-        }
-
-        .btn-secondary {
-            margin-top: 10px;
-            padding: 12px;
-            background: var(--card-elevated);
-            color: var(--muted);
-            border: 1px solid var(--card-border);
-            border-radius: 12px;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            width: 100%;
-        }
-
-        .btn-secondary:hover {
-            color: var(--text);
-            border-color: var(--violet);
-        }
-
-        .btn-red {
             background: var(--error);
             color: #ffffff;
-            margin-top: 18px;
-        }
-
-        .btn-red:hover:not(:disabled) {
-            background: #ff738a;
-            box-shadow: 0 10px 24px rgba(255, 92, 119, 0.28);
-        }
-
-        .footer {
-            margin-top: 48px;
-            color: #676285;
-            font-size: 11px;
-            letter-spacing: 1.8px;
-            text-transform: uppercase;
-            font-weight: 700;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            cursor: pointer;
         }
     </style>
 </head>
@@ -261,34 +420,85 @@
 
 <div class="container">
     <div id="mainContainer">
-        <div class="key-icon">
-            <img src="./assets/logo.png" alt="AL">
+        <div class="topbar">
+            <div class="brand-left">
+                <img src="./assets/logo.png" alt="Logo" class="mini-logo">
+                <span class="brand-name">ALPHA X MODZ</span>
+            </div>
+            <div class="status-pill">
+                <span class="dot"></span>
+                SYSTEM ONLINE
+            </div>
         </div>
 
-        <div class="badge">SECURE VERIFICATION</div>
+        <div class="hero-emblem-wrap">
+            <div class="hero-ring"></div>
+            <div class="hero-ring-inner"></div>
+            <img src="./assets/logo.png" alt="Alpha X Modz" class="hero-logo">
+        </div>
+
         <h1>Access <span>Unlocked</span></h1>
-        <p class="subtitle">Your device-locked license key is ready.</p>
+        <p class="subtitle">Your 5-hour license key is ready.</p>
 
         <div class="card">
+            <div class="badge-top">
+                <span class="dot"></span>
+                GENERATION SUCCESS
+            </div>
+
             <h2>Generation Success!</h2>
-            <p class="card-p">This key is tied to your current network IP and daily cycle. Sharing it may not work for others.</p>
+            <p class="card-desc">
+                Your secure ALPHA X MODZ access key has been generated. Valid for 5 hours on your current session.
+            </p>
+
+            <div class="ip-pill">
+                <span class="dot"></span>
+                <span>YOUR IP</span>
+                <span>•</span>
+                <strong id="ipText">FETCHING...</strong>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-box">
+                    <div class="info-label">SECURITY</div>
+                    <div class="info-value">IP LOCKED</div>
+                </div>
+                <div class="info-box">
+                    <div class="info-label">VALIDITY</div>
+                    <div class="info-value">5 HOURS</div>
+                </div>
+            </div>
+
+            <div class="expires-line" id="expiresText">EXPIRES: CALCULATING...</div>
+
+            <div class="key-header">
+                <span>YOUR ACCESS KEY</span>
+                <span class="secure-tag">SECURE</span>
+            </div>
 
             <div class="key-box">
                 <span id="finalKey">FETCHING KEY...</span>
             </div>
 
-            <div class="meta-row">
-                <span id="ipStatus">Network: Checking...</span>
-                <span id="expiryStatus">Valid today</span>
-            </div>
-
-            <button class="btn" id="copyBtn" onclick="copyKey()" disabled>
-                COPY TO CLIPBOARD
+            <button class="btn-primary" id="copyBtn" onclick="copyKey()" disabled>
+                COPY ACCESS KEY
             </button>
 
-            <button class="btn-secondary" id="retryBtn" onclick="generateLockedKey()" style="display: none;">
-                RETRY GENERATION
-            </button>
+            <a class="btn-outline" href="https://t.me/your_channel" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24">
+                    <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l16.01-6.17c.73-.27 1.36.17 1.12 1.27l-2.72 12.81c-.2.91-.75 1.13-1.52.7l-4.2-3.1-2.02 1.95c-.22.22-.41.41-.83.41z"/>
+                </svg>
+                JOIN TELEGRAM
+            </a>
+
+            <a class="btn-outline" href="https://youtube.com/@your_channel" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24">
+                    <path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46A2.75 2.75 0 0 0 2.42 7.19 28.8 28.8 0 0 0 1.96 12a28.8 28.8 0 0 0 .46 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22.04 12a28.8 28.8 0 0 0-.46-4.81zM10 15.1V8.9l5.4 3.1-5.4 3.1z"/>
+                </svg>
+                SUBSCRIBE ON YOUTUBE
+            </a>
+
+            <div class="card-footer-note">• 5 HOUR KEY • SECURE KEY SYSTEM</div>
         </div>
     </div>
 
@@ -296,18 +506,19 @@
         <div class="error-card">
             <div class="error-icon">🚫</div>
             <div class="error-title">Access Denied</div>
-            <p style="color:#b8a8b8; font-size: 14px; line-height: 1.55; margin: 0;">
-                Direct access is not allowed. Please complete the official steps to generate your license key.
+            <p style="color:#b89c9c; font-size:14px; line-height:1.55; margin:0;">
+                Direct access is not allowed. Please complete the official steps to generate your 5-hour key.
             </p>
-            <button class="btn btn-red" onclick="location.href='steps.html'">RETURN TO STEPS</button>
+            <button class="btn-red" onclick="location.href='steps.html'">RETURN TO STEPS</button>
         </div>
     </div>
 
-    <div class="footer">UNKNOWN MODZ SECURITY SYSTEM</div>
+    <div class="page-footer">ALPHA X MODZ SECURITY SYSTEM</div>
 </div>
 
 <script>
     const ALLOWED_REFERRERS = ["earnlinks.io", "lootdest.org", "steps.html"];
+    const FIVE_HOURS_MS = 5 * 60 * 60 * 1000;
     let isKeyReady = false;
 
     function isAuthorizedAccess() {
@@ -333,7 +544,7 @@
             const data = await res.json();
             if (data && data.ip) return data.ip;
         } catch (_) {
-            // Fallback to secondary IP service
+            // Fallback IP API
         }
 
         const fallbackRes = await fetch("https://ipwho.is/", { cache: "no-store" });
@@ -343,12 +554,27 @@
         return fallbackData.ip;
     }
 
-    function buildKeyFromIP(ip) {
-        const day = Math.floor(Date.now() / 86400000);
+    function formatIstExpiry(expiryDate) {
+        const formatter = new Intl.DateTimeFormat("en-US", {
+            timeZone: "Asia/Kolkata",
+            month: "short",
+            day: "2-digit",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: true
+        });
+        return `EXPIRES: ${formatter.format(expiryDate)} GMT+5:30`;
+    }
+
+    function buildFiveHourKey(ip) {
+        const now = Date.now();
+        const fiveHourBlock = Math.floor(now / FIVE_HOURS_MS);
+        const day = Math.floor(now / 86400000);
         const digitsOnly = ip.replace(/\D/g, "") || "100000";
         const ipSeed = parseInt(digitsOnly.substring(0, 6), 10);
 
-        let seed = ipSeed + day + 2026;
+        let seed = ipSeed + day + fiveHourBlock + 2026;
 
         function rnd() {
             const x = Math.sin(seed++) * 10000;
@@ -370,41 +596,32 @@
         return "ALPHA-" + segments.join("-");
     }
 
-    function updateDailyCountdown() {
-        const now = new Date();
-        const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-        const diffMs = nextMidnight - now;
-        const hours = Math.floor(diffMs / 3600000);
-        const mins = Math.floor((diffMs % 3600000) / 60000);
-        document.getElementById("expiryStatus").innerText = `Resets in ${hours}h ${mins}m`;
-    }
-
     async function generateLockedKey() {
         const keyEl = document.getElementById("finalKey");
-        const ipStatusEl = document.getElementById("ipStatus");
+        const ipEl = document.getElementById("ipText");
+        const expiresEl = document.getElementById("expiresText");
         const copyBtn = document.getElementById("copyBtn");
-        const retryBtn = document.getElementById("retryBtn");
 
         isKeyReady = false;
         copyBtn.disabled = true;
-        retryBtn.style.display = "none";
         keyEl.innerText = "FETCHING KEY...";
-        ipStatusEl.innerText = "Network: Checking...";
+        ipEl.innerText = "FETCHING...";
 
         try {
             const ip = await fetchPublicIP();
-            const finalKey = buildKeyFromIP(ip);
+            const key = buildFiveHourKey(ip);
+            const expiryDate = new Date(Date.now() + FIVE_HOURS_MS);
 
-            keyEl.innerText = finalKey;
-            ipStatusEl.innerText = `IP: ${ip}`;
-            updateDailyCountdown();
+            ipEl.innerText = ip;
+            keyEl.innerText = key;
+            expiresEl.innerText = formatIstExpiry(expiryDate);
 
             isKeyReady = true;
             copyBtn.disabled = false;
-        } catch (err) {
-            keyEl.innerText = "CONNECTION FAILED";
-            ipStatusEl.innerText = "Network: Offline / Blocked";
-            retryBtn.style.display = "block";
+        } catch (_) {
+            ipEl.innerText = "OFFLINE";
+            keyEl.innerText = "CONNECT TO INTERNET";
+            expiresEl.innerText = "EXPIRES: UNAVAILABLE";
         }
     }
 
@@ -425,10 +642,29 @@
                 document.body.removeChild(tempInput);
             }
 
-            const prevText = btn.innerText;
-            btn.innerText = "COPIED SUCCESSFULLY! ✅";
+            const originalText = btn.innerText;
+            btn.innerText = "COPIED ACCESS KEY ✅";
             setTimeout(() => {
-                btn.innerText = prevText;
+                btn.innerText = originalText;
             }, 2000);
         } catch (_) {
-            btn.innerText = "COPY FAILED — SELECT MANUALLY
+            btn.innerText = "COPY FAILED — SELECT KEY";
+            setTimeout(() => {
+                btn.innerText = "COPY ACCESS KEY";
+            }, 2000);
+        }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+        if (isAuthorizedAccess()) {
+            document.getElementById("mainContainer").style.display = "block";
+            document.getElementById("bypassContainer").style.display = "none";
+            generateLockedKey();
+        } else {
+            document.getElementById("mainContainer").style.display = "none";
+            document.getElementById("bypassContainer").style.display = "block";
+        }
+    });
+</script>
+</body>
+</html>
