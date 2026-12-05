@@ -3,112 +3,1008 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Get a Free Key | Alpha X Modz</title>
+    <title>Get Your Access Key | 𝐀𝐋𝐏𝐇𝐀 𝐋𝐀𝐆</title>
     <style>
-        :root { --bg: #000000; --card: #121212; --text: #ffffff; --accent: #ffffff; --warning-bg: #1a1505; --warning-border: #3d3002; --warning-text: #eec136; }
-        
-        body { 
-            background-color: var(--bg); 
-            color: var(--text); 
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
-            display: flex; 
-            justify-content: center; 
-            align-items: center; 
-            min-height: 100vh; 
-            margin: 0; 
-            padding: 20px;
+        :root {
+            --bg: #070610;
+            --card: #120f24;
+            --card-soft: rgba(24, 19, 46, 0.78);
+            --text: #ffffff;
+            --muted: #a6a3c2;
+            --accent-purple: #8c7ae6;
+            --accent-cyan: #22d3ee;
+            --accent-glow: rgba(140, 122, 230, 0.35);
+            --cyan-glow: rgba(34, 211, 238, 0.35);
+            --border: rgba(140, 122, 230, 0.26);
+        }
+
+        * {
             box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
 
-        .container { 
-            width: 100%; 
-            max-width: 400px; 
-            text-align: center; 
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            position: relative;
+            overflow-x: hidden;
         }
 
-        /* --- LOGO FIX FOR PC & MOBILE --- */
-        .key-icon { 
-            background: #1a1a1a; 
-            width: 80px; 
-            height: 80px; 
-            border-radius: 50%; 
-            display: flex; 
-            justify-content: center; 
-            align-items: center; 
-            margin: 0 auto 15px; 
-            border: 1px solid #333; 
+        .bg-canvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background:
+                radial-gradient(circle at 50% 8%, rgba(140, 122, 230, 0.22) 0%, transparent 55%),
+                radial-gradient(circle at 18% 82%, rgba(34, 211, 238, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 82% 88%, rgba(140, 122, 230, 0.16) 0%, transparent 45%);
+            animation: ambientShift 12s ease-in-out infinite alternate;
+        }
+
+        @keyframes ambientShift {
+            0% {
+                transform: scale(1) translateY(0);
+                opacity: 0.9;
+            }
+            100% {
+                transform: scale(1.06) translateY(-10px);
+                opacity: 1;
+            }
+        }
+
+        .particles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
             overflow: hidden;
-            box-shadow: 0 0 20px rgba(255,255,255,0.05);
         }
 
-        .key-icon img {
+        .particle {
+            position: absolute;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+            border-radius: 50%;
+            opacity: 0.35;
+            animation: floatUp 10s infinite linear;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+            50% { opacity: 0.65; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes spinAura {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes cardBreath {
+            0%, 100% {
+                box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 0 rgba(140, 122, 230, 0), inset 0 0 24px rgba(140, 122, 230, 0.05);
+            }
+            50% {
+                box-shadow: 0 22px 56px rgba(0, 0, 0, 0.85), 0 0 28px rgba(140, 122, 230, 0.16), inset 0 0 28px rgba(34, 211, 238, 0.06);
+            }
+        }
+
+        @keyframes shimmerSweep {
+            0% { transform: translateX(-140%) skewX(-20deg); }
+            60%, 100% { transform: translateX(260%) skewX(-20deg); }
+        }
+
+        @keyframes clockTick {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 rgba(34, 211, 238, 0);
+            }
+            40% {
+                transform: scale(1.05);
+                box-shadow: 0 0 12px rgba(34, 211, 238, 0.45);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 rgba(34, 211, 238, 0);
+            }
+        }
+
+        .hero-logo-wrap {
+            width: 84px;
+            height: 84px;
+            margin: 0 auto 14px;
+            border-radius: 50%;
+            padding: 3px;
+            background: transparent;
+            box-shadow: 0 0 24px var(--accent-glow), 0 0 14px var(--cyan-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            animation: fadeSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .hero-logo-wrap::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            padding: 3px;
+            background: conic-gradient(from 0deg, var(--accent-purple), var(--accent-cyan), #a855f7, var(--accent-purple));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            animation: spinAura 6s linear infinite;
+            pointer-events: none;
+        }
+
+        .hero-logo {
             width: 100%;
             height: 100%;
-            object-fit: cover; 
+            border-radius: 50%;
+            object-fit: cover;
+            background: var(--card);
+            display: block;
+            position: relative;
+            z-index: 1;
+            transition: transform 0.35s ease;
         }
 
-        @media (min-width: 768px) {
-            .container { max-width: 480px; }
-            .key-icon { width: 110px; height: 110px; } 
+        .hero-logo-wrap:hover .hero-logo {
+            transform: scale(1.05);
         }
 
-        h1 { font-size: 28px; font-weight: bold; margin-bottom: 10px; }
-        .subtitle { color: #888; font-size: 14px; margin-bottom: 30px; }
-        
-        .progress-container { display: flex; align-items: center; justify-content: space-between; margin-bottom: 25px; }
-        .step-indicator { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #888; }
-        .circle { width: 22px; height: 22px; border: 2px solid #333; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 10px; }
-        .circle.active { border-color: var(--text); color: var(--text); }
-        .line { flex-grow: 1; height: 2px; background: #222; margin: 0 15px; }
+        .wrapper {
+            width: 100%;
+            max-width: 440px;
+            position: relative;
+            z-index: 2;
+        }
 
-        .card { background: var(--card); border: 1px solid #222; border-radius: 24px; padding: 30px; text-align: left; box-shadow: 0 10px 40px rgba(0,0,0,0.5); }
-        h2 { font-size: 20px; margin-bottom: 15px; }
-        .card-p { color: #888; font-size: 15px; line-height: 1.5; margin-bottom: 25px; }
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            border-radius: 18px;
+            background: rgba(18, 15, 36, 0.88);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.55);
+            margin-bottom: 20px;
+            animation: fadeSlideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
 
-        .warning { background: var(--warning-bg); border: 1px solid var(--warning-border); border-radius: 12px; padding: 15px; display: flex; gap: 12px; margin-bottom: 30px; }
-        .warning-icon { color: var(--warning-text); font-size: 18px; }
-        .warning-title { color: var(--warning-text); font-weight: bold; font-size: 14px; }
-        .warning-text { color: #8a701f; font-size: 12px; }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 13px;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--accent-cyan);
+        }
 
-        .btn { width: 100%; padding: 16px; background: #ffffff; color: #000; border: none; border-radius: 14px; font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.3s ease; }
-        .btn:hover { transform: scale(1.02); background: #00ff88; }
+        .brand img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1.5px solid var(--accent-cyan);
+            box-shadow: 0 0 12px var(--cyan-glow);
+        }
+
+        .clock {
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            color: var(--accent-cyan);
+            font-weight: bold;
+            background: rgba(34, 211, 238, 0.1);
+            padding: 4px 10px;
+            border-radius: 8px;
+            border: 1px solid rgba(34, 211, 238, 0.28);
+        }
+
+        .clock.tick {
+            animation: clockTick 0.45s ease;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 999px;
+            background: rgba(140, 122, 230, 0.14);
+            border: 1px solid var(--border);
+            color: var(--accent-cyan);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            box-shadow: 0 0 15px rgba(140, 122, 230, 0.14);
+            animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff 25%, var(--accent-cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeSlideUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 22px;
+            animation: fadeSlideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .main-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 26px;
+            padding: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), inset 0 0 24px rgba(140, 122, 230, 0.05);
+            text-align: left;
+            position: relative;
+            backdrop-filter: blur(10px);
+            animation:
+                fadeSlideUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) both,
+                cardBreath 5s ease-in-out 0.9s infinite;
+        }
+
+        .status-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+
+        .status-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .shield-box {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: rgba(140, 122, 230, 0.16);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-cyan);
+            font-size: 18px;
+            box-shadow: 0 0 12px var(--accent-glow);
+            transition: transform 0.3s ease;
+        }
+
+        .main-card:hover .shield-box {
+            transform: scale(1.06) rotate(-4deg);
+        }
+
+        .status-title {
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .status-sub {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 2px;
+        }
+
+        .ready-pill {
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(34, 211, 238, 0.12);
+            border: 1px solid rgba(34, 211, 238, 0.42);
+            color: var(--accent-cyan);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            animation: pulseGlow 2s infinite ease-in-out;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 5px rgba(34, 211, 238, 0.25); }
+            50% { box-shadow: 0 0 15px rgba(34, 211, 238, 0.6); }
+        }
+
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .progress-meta span:last-child {
+            color: var(--accent-cyan);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 7px;
+            border-radius: 999px;
+            background: #1d1836;
+            overflow: hidden;
+            margin-bottom: 20px;
+            border: 1px solid rgba(140, 122, 230, 0.16);
+            position: relative;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-purple), var(--accent-cyan));
+            box-shadow: 0 0 12px var(--cyan-glow);
+            position: relative;
+            overflow: hidden;
+            transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .progress-fill::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 45%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+            animation: shimmerSweep 2.8s ease-in-out infinite;
+        }
+
+        .steps-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            border-radius: 14px;
+            background: var(--card-soft);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, background 0.28s ease, box-shadow 0.28s ease;
+        }
+
+        .step-item:hover {
+            transform: translateX(4px);
+            border-color: rgba(140, 122, 230, 0.35);
+        }
+
+        .step-item.active {
+            border-color: var(--border);
+            background: rgba(140, 122, 230, 0.12);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+        }
+
+        .step-num {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 800;
+            flex-shrink: 0;
+            background: #201a3a;
+            color: var(--muted);
+            border: 1px solid #352b5e;
+            transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .step-item.active .step-num {
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+            color: #070610;
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 12px var(--cyan-glow);
+            transform: scale(1.08);
+        }
+
+        .step-name {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .step-desc {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 1px;
+        }
+
+        .policy-box {
+            display: flex;
+            gap: 12px;
+            padding: 12px 14px;
+            border-radius: 14px;
+            background: rgba(140, 122, 230, 0.08);
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+            transition: border-color 0.25s ease, background 0.25s ease;
+        }
+
+        .policy-box:hover {
+            border-color: rgba(34, 211, 238, 0.35);
+            background: rgba(140, 122, 230, 0.11);
+        }
+
+        .policy-icon {
+            color: var(--accent-cyan);
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .policy-title {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            color: var(--accent-cyan);
+            margin-bottom: 2px;
+        }
+
+        .policy-text {
+            font-size: 11px;
+            color: #c2bfd9;
+            line-height: 1.4;
+        }
+
+        .primary-btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(90deg, var(--accent-purple), var(--accent-cyan));
+            color: #070610;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.25s ease;
+            box-shadow: 0 8px 25px var(--accent-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .primary-btn::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 38%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+            animation: shimmerSweep 3.4s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .primary-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px var(--cyan-glow);
+            filter: brightness(1.06);
+        }
+
+        .primary-btn:active:not(:disabled) {
+            transform: translateY(0) scale(0.985);
+        }
+
+        .primary-btn:disabled {
+            opacity: 0.85;
+            cursor: wait;
+        }
+
+        .enter-hint {
+            text-align: center;
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 10px;
+        }
+
+        .enter-hint kbd {
+            padding: 2px 6px;
+            border-radius: 5px;
+            background: #201a3a;
+            border: 1px solid var(--border);
+            color: var(--accent-cyan);
+            font-weight: 700;
+        }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 16px;
+            animation: fadeSlideUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .social-btn {
+            padding: 13px;
+            border-radius: 14px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .social-btn:hover {
+            background: rgba(140, 122, 230, 0.14);
+            border-color: var(--accent-cyan);
+            transform: translateY(-2px);
+        }
+
+        .social-btn:active {
+            transform: scale(0.97);
+        }
+
+        .social-btn.yt:hover { color: #ff5c6c; border-color: #ff5c6c; }
+        .social-btn.tg:hover { color: var(--accent-cyan); border-color: var(--accent-cyan); }
+
+        .footer-note {
+            margin-top: 20px;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #6b6787;
+            text-align: center;
+            animation: fadeSlideUp 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .audio-fab {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: rgba(18, 15, 36, 0.92);
+            color: var(--accent-cyan);
+            font-size: 18px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7);
+            z-index: 40;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .audio-fab:hover {
+            transform: scale(1.1);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 15px var(--cyan-glow);
+        }
+
+        .audio-fab:active {
+            transform: scale(0.94);
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 4, 12, 0.86);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 100;
+            opacity: 1;
+            transition: opacity 0.4s ease;
+        }
+
+        .modal-backdrop.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 350px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 28px 20px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9), 0 0 30px rgba(140, 122, 230, 0.16);
+            transform: scale(1);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .modal-backdrop.hidden .modal-card {
+            transform: scale(0.92) translateY(8px);
+        }
+
+        .music-icon-box {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 14px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+            color: #070610;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            font-weight: bold;
+            box-shadow: 0 8px 25px var(--accent-glow);
+            animation: bounceIcon 2s infinite ease-in-out;
+        }
+
+        @keyframes bounceIcon {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .modal-title {
+            font-size: 22px;
+            font-weight: 800;
+            font-style: italic;
+            margin-bottom: 8px;
+            color: #ffffff;
+        }
+
+        .modal-text {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .modal-skip {
+            margin-top: 12px;
+            background: none;
+            border: none;
+            color: var(--muted);
+            font-size: 12px;
+            cursor: pointer;
+            text-decoration: underline;
+            transition: color 0.2s;
+        }
+
+        .modal-skip:hover {
+            color: var(--text);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <div class="key-icon">
-        <img src="./assets/logo.png" alt="AL">
-    </div>
-    <h1>Get a Free Key</h1>
-    <p class="subtitle">Complete the step below to receive your access key.</p>
+    <div class="bg-canvas"></div>
+    <div class="particles" id="particleContainer"></div>
 
-    <div class="progress-container">
-        <div class="step-indicator">
-            <div class="circle active">1</div>
-            <span>Step 1 of 1</span>
+    <div id="soundModal" class="modal-backdrop">
+        <div class="modal-card">
+            <div class="music-icon-box">♪</div>
+            <h2 class="modal-title">Enable Sound</h2>
+            <p class="modal-text">Tap below to play background music while you continue.</p>
+            <button type="button" class="primary-btn" onclick="enableMusic()">𝐄𝐧𝐚𝐛𝐥𝐞 𝐌𝐮𝐬𝐢𝐜</button>
+            <button type="button" class="modal-skip" onclick="closeSoundModal()">Continue without music</button>
         </div>
-        <div class="line"></div>
-        <div class="circle" style="background: #111;"></div>
     </div>
 
-    <div class="card">
-        <h2>First Step</h2>
-        <p class="card-p">To continue, click the button below to complete the first step. You will be redirected and then return to this page once finished.</p>
-
-        <div class="warning">
-            <div class="warning-icon">⚠️</div>
-            <div>
-                <div class="warning-title">Security Notice</div>
-                <div class="warning-text">The use of bots or any kind of automation will result in your key being banned.</div>
+    <div class="wrapper">
+        <div class="topbar">
+            <div class="brand">
+                <img src="./assets/logo.png" alt="ALPHA LAG" onerror="this.style.display='none'">
+                <span>ALPHA LAG</span>
             </div>
+            <div id="liveClock" class="clock">--:--:--</div>
         </div>
 
-        <button class="btn" onclick="location.href='https://vplink.in/Lbpkh'">
-            Continue to Step ➜
-        </button>
-    </div>
-</div>
+        <main class="container">
+            <div class="hero-logo-wrap">
+                <img src="./assets/logo.png" alt="ALPHA LAG Logo" class="hero-logo" onerror="this.style.display='none'">
+            </div>
+            <div class="badge">SECURE VERIFICATION</div>
+            <h1>Get Your Access Key</h1>
+            <p class="subtitle">Complete a quick verification to unlock your device-locked access key. Takes less than 30 seconds.</p>
 
+            <section class="main-card">
+                <div class="status-row">
+                    <div class="status-left">
+                        <div class="shield-box">✓</div>
+                        <div>
+                            <div class="status-title" id="statusTitle">Verification Required</div>
+                            <div class="status-sub" id="statusSub">Initializing steps...</div>
+                        </div>
+                    </div>
+                    <div class="ready-pill" id="readyPill">● SYNCING</div>
+                </div>
+
+                <div class="progress-meta">
+                    <span>PROGRESS</span>
+                    <span id="progressLabel">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+
+                <div class="steps-list" id="stepsList">
+                    <div class="step-item">
+                        <div class="step-num">1</div>
+                        <div>
+                            <div class="step-name">Verify you are human</div>
+                            <div class="step-desc">Quick security check</div>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">2</div>
+                        <div>
+                            <div class="step-name">Redirect to gateway</div>
+                            <div class="step-desc">Secure access route</div>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">3</div>
+                        <div>
+                            <div class="step-name">Receive your key</div>
+                            <div class="step-desc">Delivered instantly</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="policy-box">
+                    <div class="policy-icon">⚠️</div>
+                    <div>
+                        <div class="policy-title">FAIR USE POLICY</div>
+                        <div class="policy-text">Bots or automation will result in your access key being permanently revoked.</div>
+                    </div>
+                </div>
+
+                <button id="continueBtn" type="button" class="primary-btn" onclick="startVerification()">
+                    Continue to Verification ➔
+                </button>
+                <div class="enter-hint">Press <kbd>Enter</kbd> to continue</div>
+            </section>
+
+            <div class="social-grid">
+                <button type="button" class="social-btn yt" onclick="openSocial('youtube')">
+                    ▶ YouTube
+                </button>
+                <button type="button" class="social-btn tg" onclick="openSocial('telegram')">
+                    ✈ Telegram
+                </button>
+            </div>
+
+            <div class="footer-note">Protected by ALPHA LAG</div>
+        </main>
+    </div>
+
+    <button id="audioFab" type="button" class="audio-fab" onclick="toggleMute()" title="Toggle Music">🔊</button>
+
+    <audio id="bgMusic" loop preload="auto">
+        <source src="./assets/music.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const VERIFY_URL = "https://t.me/Alphaxmodofficial";
+        const YOUTUBE_URL = "https://youtube.com/@alphaxmod1?feature=shared";
+        const TELEGRAM_URL = "https://t.me/+4b0xpjmStexmMjU1";
+
+        const bgMusic = document.getElementById("bgMusic");
+        const soundModal = document.getElementById("soundModal");
+        const audioFab = document.getElementById("audioFab");
+        const continueBtn = document.getElementById("continueBtn");
+        const progressFill = document.getElementById("progressFill");
+        const progressLabel = document.getElementById("progressLabel");
+        const statusTitle = document.getElementById("statusTitle");
+        const statusSub = document.getElementById("statusSub");
+        const readyPill = document.getElementById("readyPill");
+        const liveClock = document.getElementById("liveClock");
+        const steps = Array.from(document.querySelectorAll("#stepsList .step-item"));
+
+        let isRedirecting = false;
+        let percentRafId = null;
+        let currentDisplayedPercent = 0;
+
+        function updateClock(animateTick = false) {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, "0");
+            const minutes = String(now.getMinutes()).padStart(2, "0");
+            const seconds = String(now.getSeconds()).padStart(2, "0");
+            liveClock.textContent = `${hours}:${minutes}:${seconds}`;
+
+            if (animateTick) {
+                liveClock.classList.remove("tick");
+                void liveClock.offsetWidth;
+                liveClock.classList.add("tick");
+            }
+        }
+
+        function createParticles() {
+            const container = document.getElementById("particleContainer");
+            for (let i = 0; i < 25; i++) {
+                const particle = document.createElement("div");
+                particle.className = "particle";
+                const size = Math.random() * 4 + 2;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.animationDuration = `${Math.random() * 8 + 6}s`;
+                particle.style.animationDelay = `${Math.random() * 5}s`;
+                container.appendChild(particle);
+            }
+        }
+
+        function animatePercentTo(targetPercent, duration = 450) {
+            if (percentRafId) cancelAnimationFrame(percentRafId);
+            const startPercent = currentDisplayedPercent;
+            const diff = targetPercent - startPercent;
+            const startTime = performance.now();
+
+            function tick(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                currentDisplayedPercent = Math.round(startPercent + diff * eased);
+                progressLabel.textContent = `${currentDisplayedPercent}%`;
+
+                if (progress < 1) {
+                    percentRafId = requestAnimationFrame(tick);
+                } else {
+                    currentDisplayedPercent = targetPercent;
+                    progressLabel.textContent = `${targetPercent}%`;
+                }
+            }
+
+            percentRafId = requestAnimationFrame(tick);
+        }
+
+        function setStepStage(activeCount, targetPercent, subText, pillText) {
+            steps.forEach((step, idx) => {
+                step.classList.toggle("active", idx < activeCount);
+            });
+            progressFill.style.width = `${targetPercent}%`;
+            animatePercentTo(targetPercent);
+            if (subText) statusSub.textContent = subText;
+            if (pillText) readyPill.textContent = pillText;
+        }
+
+        function runStepSequence() {
+            setTimeout(() => {
+                setStepStage(1, 33, "Step 1 of 3 • Human check", "● STEP 1");
+            }, 220);
+
+            setTimeout(() => {
+                setStepStage(2, 66, "Step 2 of 3 • Gateway route", "● STEP 2");
+            }, 720);
+
+            setTimeout(() => {
+                setStepStage(3, 100, "All 3 steps ready", "● READY");
+            }, 1250);
+        }
+
+        function syncAudioIcon() {
+            if (bgMusic.paused || bgMusic.muted) {
+                audioFab.textContent = "🔇";
+            } else {
+                audioFab.textContent = "🔊";
+            }
+        }
+
+        function enableMusic() {
+            bgMusic.muted = false;
+            bgMusic.play().then(() => {
+                syncAudioIcon();
+            }).catch(err => console.log("Audio play failed:", err));
+            soundModal.classList.add("hidden");
+        }
+
+        function closeSoundModal() {
+            soundModal.classList.add("hidden");
+            syncAudioIcon();
+        }
+
+        function toggleMute() {
+            if (bgMusic.paused) {
+                bgMusic.muted = false;
+                bgMusic.play().then(() => syncAudioIcon()).catch(() => {});
+            } else {
+                bgMusic.muted = !bgMusic.muted;
+                syncAudioIcon();
+            }
+        }
+
+        function startVerification() {
+            if (isRedirecting) return;
+            isRedirecting = true;
+
+            if (!soundModal.classList.contains("hidden")) {
+                soundModal.classList.add("hidden");
+            }
+
+            continueBtn.disabled = true;
+            continueBtn.textContent = "Opening Gateway...";
+            statusTitle.textContent = "Connecting to Gateway";
+            setStepStage(3, 100, "Redirecting to verification...", "● ROUTING");
+
+            setTimeout(() => {
+                window.location.href = VERIFY_URL;
+            }, 420);
+        }
+
+        function openSocial(platform) {
+            const target = platform === "youtube" ? YOUTUBE_URL : TELEGRAM_URL;
+            window.open(target, "_blank", "noopener,noreferrer");
+        }
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Enter") {
+                if (!soundModal.classList.contains("hidden")) {
+                    event.preventDefault();
+                    enableMusic();
+                } else if (document.activeElement.tagName !== "BUTTON") {
+                    event.preventDefault();
+                    startVerification();
+                }
+            }
+        });
+
+        bgMusic.addEventListener("play", syncAudioIcon);
+        bgMusic.addEventListener("pause", syncAudioIcon);
+        bgMusic.addEventListener("volumechange", syncAudioIcon);
+
+        updateClock(false);
+        setInterval(() => updateClock(true), 1000);
+        createParticles();
+        syncAudioIcon();
+        runStepSequence();
+    </script>
 </body>
 </html>
