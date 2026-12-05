@@ -106,14 +106,6 @@
             50% { border-color: rgba(255, 213, 46, 0.9); }
         }
 
-        .anim-fade-up {
-            animation: fadeUpIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-        }
-
-        .anim-delay-1 { animation-delay: 0.08s; }
-        .anim-delay-2 { animation-delay: 0.16s; }
-        .anim-delay-3 { animation-delay: 0.24s; }
-
         /* Top Header Bar */
         .topbar {
             display: flex;
@@ -341,6 +333,7 @@
             letter-spacing: 0.6px;
             color: var(--gold);
             text-transform: uppercase;
+            font-variant-numeric: tabular-nums;
         }
 
         .expires-line {
@@ -350,6 +343,7 @@
             letter-spacing: 0.6px;
             color: var(--gold);
             margin: 14px 0 10px;
+            font-variant-numeric: tabular-nums;
         }
 
         .key-header {
@@ -613,8 +607,8 @@
                     <div class="info-value">IP LOCKED</div>
                 </div>
                 <div class="info-box">
-                    <div class="info-label">VALIDITY</div>
-                    <div class="info-value">5 HOURS</div>
+                    <div class="info-label">TIME LEFT</div>
+                    <div class="info-value" id="countdownText">05:00:00</div>
                 </div>
             </div>
 
@@ -669,6 +663,9 @@
     const ALLOWED_REFERRERS = ["earnlinks.io", "lootdest.org", "steps.html"];
     const FIVE_HOURS_MS = 5 * 60 * 60 * 1000;
     let isKeyReady = false;
+    let currentIP = null;
+    let currentBlock = null;
+    let countdownInterval = null;
 
     function isAuthorizedAccess() {
         const urlParams = new URLSearchParams(window.location.search);
@@ -703,7 +700,7 @@
         return fallbackData.ip;
     }
 
-    function formatIstExpiry(expiryDate) {
+    function formatIstExpiry(expiryMs) {
         const formatter = new Intl.DateTimeFormat("en-US", {
             timeZone: "Asia/Kolkata",
             month: "short",
@@ -713,13 +710,20 @@
             minute: "2-digit",
             hour12: true
         });
-        return `EXPIRES: ${formatter.format(expiryDate)} GMT+5:30`;
+        return `EXPIRES: ${formatter.format(new Date(expiryMs))} GMT+5:30`;
     }
 
-    function buildFiveHourKey(ip) {
-        const now = Date.now();
-        const fiveHourBlock = Math.floor(now / FIVE_HOURS_MS);
-        const day = Math.floor(now / 86400000);
+    function formatHMS(ms) {
+        const totalSec = Math.max(0, Math.floor(ms / 1000));
+        const hrs = Math.floor(totalSec / 3600);
+        const mins = Math.floor((totalSec % 3600) / 60);
+        const secs = totalSec % 60;
+        return [hrs, mins, secs].map((n) => String(n).padStart(2, "0")).join(":");
+    }
+
+    function buildFiveHourKey(ip, timestampMs = Date.now()) {
+        const fiveHourBlock = Math.floor(timestampMs / FIVE_HOURS_MS);
+        const day = Math.floor(timestampMs / 86400000);
         const digitsOnly = ip.replace(/\D/g, "") || "100000";
         const ipSeed = parseInt(digitsOnly.substring(0, 6), 10);
 
@@ -745,25 +749,56 @@
         return "ALPHA-" + segments.join("-");
     }
 
+    function startFiveHourCountdown() {
+        if (countdownInterval) clearInterval(countdownInterval);
+
+        const countdownEl = document.getElementById("countdownText");
+        const expiresEl = document.getElementById("expiresText");
+
+        function tick() {
+            const now = Date.now();
+            const block = Math.floor(now / FIVE_HOURS_MS);
+            const cycleStart = block * FIVE_HOURS_MS;
+            const expiryMs = cycleStart + FIVE_HOURS_MS;
+            const remainingMs = expiryMs - now;
+
+            countdownEl.innerText = formatHMS(remainingMs);
+            expiresEl.innerText = formatIstExpiry(expiryMs);
+
+            if (currentIP && currentBlock !== null && block !== currentBlock) {
+                currentBlock = block;
+                document.getElementById("finalKey").innerText = buildFiveHourKey(currentIP, now);
+            }
+        }
+
+        tick();
+        countdownInterval = setInterval(tick, 1000);
+    }
+
     async function generateLockedKey() {
         const keyEl = document.getElementById("finalKey");
         const ipEl = document.getElementById("ipText");
         const expiresEl = document.getElementById("expiresText");
+        const countdownEl = document.getElementById("countdownText");
         const copyBtn = document.getElementById("copyBtn");
 
         isKeyReady = false;
         copyBtn.disabled = true;
         keyEl.innerText = "FETCHING KEY...";
         ipEl.innerText = "FETCHING...";
+        countdownEl.innerText = "05:00:00";
 
         try {
             const ip = await fetchPublicIP();
-            const key = buildFiveHourKey(ip);
-            const expiryDate = new Date(Date.now() + FIVE_HOURS_MS);
+            const now = Date.now();
+            const block = Math.floor(now / FIVE_HOURS_MS);
+
+            currentIP = ip;
+            currentBlock = block;
 
             ipEl.innerText = ip;
-            keyEl.innerText = key;
-            expiresEl.innerText = formatIstExpiry(expiryDate);
+            keyEl.innerText = buildFiveHourKey(ip, now);
+            startFiveHourCountdown();
 
             isKeyReady = true;
             copyBtn.disabled = false;
@@ -771,6 +806,7 @@
             ipEl.innerText = "OFFLINE";
             keyEl.innerText = "CONNECT TO INTERNET";
             expiresEl.innerText = "EXPIRES: UNAVAILABLE";
+            countdownEl.innerText = "00:00:00";
         }
     }
 
