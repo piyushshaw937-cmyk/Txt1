@@ -6,20 +6,20 @@
     <title>Key Generated | ALPHA X MODZ</title>
     <style>
         :root {
-            --bg: #070602;
-            --bg-top: #231b04;
-            --card: rgba(19, 15, 4, 0.92);
-            --card-soft: rgba(27, 21, 6, 0.88);
-            --border: rgba(245, 196, 24, 0.24);
-            --border-bright: rgba(245, 196, 24, 0.55);
-            --gold: #f5c418;
-            --gold-bright: #ffd52e;
-            --gold-dim: rgba(245, 196, 24, 0.14);
-            --text: #f7f4e8;
-            --muted: #a69d82;
-            --error: #ff5555;
-            --error-bg: rgba(34, 10, 10, 0.94);
-            --error-border: rgba(255, 85, 85, 0.4);
+            --bg: #0b0817;
+            --bg-top: #1d1238;
+            --card: rgba(29, 20, 49, 0.92);
+            --card-soft: rgba(38, 26, 63, 0.88);
+            --border: rgba(123, 110, 246, 0.28);
+            --border-bright: rgba(36, 210, 230, 0.65);
+            --cyan: #24d2e6;
+            --violet: #7b6ef6;
+            --grad: linear-gradient(90deg, #7b6ef6 0%, #569bf0 50%, #24d2e6 100%);
+            --text: #f6f7fb;
+            --muted: #9e9bb8;
+            --error: #ff5c77;
+            --error-bg: rgba(36, 15, 30, 0.94);
+            --error-border: rgba(255, 92, 119, 0.42);
         }
 
         * {
@@ -30,8 +30,8 @@
             margin: 0;
             min-height: 100vh;
             background:
-                radial-gradient(circle at 50% 0%, var(--bg-top) 0%, transparent 48%),
-                linear-gradient(180deg, #100c02 0%, var(--bg) 55%, #040301 100%);
+                radial-gradient(circle at 50% 0%, var(--bg-top) 0%, transparent 52%),
+                linear-gradient(180deg, #120b24 0%, var(--bg) 60%, #070510 100%);
             color: var(--text);
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             display: flex;
@@ -64,11 +64,11 @@
         @keyframes logoFloat {
             0%, 100% {
                 transform: translateY(0px) scale(1);
-                box-shadow: 0 0 22px rgba(245, 196, 24, 0.22);
+                box-shadow: 0 0 22px rgba(36, 210, 230, 0.24);
             }
             50% {
                 transform: translateY(-4px) scale(1.03);
-                box-shadow: 0 0 34px rgba(255, 213, 46, 0.42);
+                box-shadow: 0 0 34px rgba(123, 110, 246, 0.45);
             }
         }
 
@@ -76,12 +76,12 @@
             0%, 100% {
                 opacity: 1;
                 transform: scale(1);
-                box-shadow: 0 0 8px var(--gold);
+                box-shadow: 0 0 8px var(--cyan);
             }
             50% {
-                opacity: 0.55;
+                opacity: 0.6;
                 transform: scale(1.25);
-                box-shadow: 0 0 14px var(--gold-bright);
+                box-shadow: 0 0 14px var(--violet);
             }
         }
 
@@ -97,13 +97,19 @@
         }
 
         @keyframes shimmerSweep {
-            0% { transform: translateX(-120%) skewX(-18deg); }
-            100% { transform: translateX(240%) skewX(-18deg); }
+            0% { transform: translateX(-130%) skewX(-18deg); }
+            100% { transform: translateX(250%) skewX(-18deg); }
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
         }
 
         @keyframes borderPulse {
-            0%, 100% { border-color: rgba(245, 196, 24, 0.42); }
-            50% { border-color: rgba(255, 213, 46, 0.9); }
+            0%, 100% { border-color: rgba(123, 110, 246, 0.5); }
+            50% { border-color: rgba(36, 210, 230, 0.95); }
         }
 
         /* Top Header Bar */
@@ -111,18 +117,20 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 10px 14px;
+            gap: 8px;
+            padding: 10px 12px;
             border-radius: 18px;
-            background: rgba(22, 17, 5, 0.85);
+            background: rgba(29, 20, 49, 0.88);
             border: 1px solid var(--border);
-            margin-bottom: 24px;
+            margin-bottom: 22px;
             animation: fadeUpIn 0.45s ease both;
         }
 
         .brand-left {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 9px;
+            min-width: 0;
         }
 
         .mini-logo {
@@ -131,37 +139,73 @@
             border-radius: 10px;
             object-fit: cover;
             border: 1px solid var(--border-bright);
-            background: #141005;
+            background: #140e24;
+            flex-shrink: 0;
             animation: logoFloat 3.4s ease-in-out infinite;
         }
 
         .brand-name {
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 800;
-            letter-spacing: 1px;
+            letter-spacing: 0.8px;
             text-transform: uppercase;
             color: var(--text);
+            white-space: nowrap;
+        }
+
+        .top-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .music-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            color: var(--text);
+            background: rgba(123, 110, 246, 0.16);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.04);
+            border-color: var(--cyan);
+        }
+
+        .music-btn.playing {
+            color: #080712;
+            background: var(--cyan);
+            border-color: var(--cyan);
         }
 
         .status-pill {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            padding: 6px 12px;
+            padding: 6px 11px;
             border-radius: 999px;
-            font-size: 11px;
+            font-size: 10.5px;
             font-weight: 700;
-            letter-spacing: 0.9px;
-            color: var(--gold);
-            background: rgba(245, 196, 24, 0.08);
-            border: 1px solid var(--border);
+            letter-spacing: 0.8px;
+            color: var(--cyan);
+            background: rgba(36, 210, 230, 0.1);
+            border: 1px solid rgba(36, 210, 230, 0.35);
+            white-space: nowrap;
         }
 
         .dot {
             width: 7px;
             height: 7px;
             border-radius: 50%;
-            background: var(--gold);
+            background: var(--cyan);
             animation: pulseGlow 1.8s ease-in-out infinite;
         }
 
@@ -182,10 +226,10 @@
             inset: 0;
             border-radius: 50%;
             border: 2.5px solid transparent;
-            border-top-color: var(--gold-bright);
-            border-right-color: rgba(245, 196, 24, 0.5);
-            border-bottom-color: var(--gold);
-            box-shadow: 0 0 30px rgba(245, 196, 24, 0.2);
+            border-top-color: var(--cyan);
+            border-right-color: rgba(123, 110, 246, 0.55);
+            border-bottom-color: var(--violet);
+            box-shadow: 0 0 28px rgba(36, 210, 230, 0.22);
             animation: spinClockwise 5s linear infinite;
         }
 
@@ -193,7 +237,7 @@
             position: absolute;
             inset: 9px;
             border-radius: 50%;
-            border: 1.5px dashed rgba(255, 213, 46, 0.45);
+            border: 1.5px dashed rgba(36, 210, 230, 0.45);
             animation: spinCounter 7.5s linear infinite;
         }
 
@@ -202,8 +246,8 @@
             height: 86px;
             border-radius: 50%;
             object-fit: cover;
-            background: #141005;
-            border: 2px solid rgba(245, 196, 24, 0.45);
+            background: #140e24;
+            border: 2px solid rgba(36, 210, 230, 0.5);
             position: relative;
             z-index: 2;
             animation: logoFloat 3.2s ease-in-out infinite;
@@ -219,7 +263,7 @@
         }
 
         h1 span {
-            color: var(--gold-bright);
+            color: var(--cyan);
         }
 
         .subtitle {
@@ -236,7 +280,7 @@
             border: 1px solid var(--border);
             border-radius: 26px;
             padding: 24px 18px 22px;
-            box-shadow: 0 20px 55px rgba(0, 0, 0, 0.75);
+            box-shadow: 0 20px 55px rgba(5, 3, 15, 0.8);
             text-align: center;
             animation: fadeUpIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
         }
@@ -247,9 +291,9 @@
             gap: 8px;
             padding: 7px 14px;
             border-radius: 999px;
-            background: rgba(245, 196, 24, 0.08);
-            border: 1px solid var(--border);
-            color: var(--gold);
+            background: rgba(123, 110, 246, 0.14);
+            border: 1px solid rgba(123, 110, 246, 0.36);
+            color: var(--cyan);
             font-size: 11px;
             font-weight: 700;
             letter-spacing: 1.2px;
@@ -260,7 +304,7 @@
             margin: 0 0 10px;
             font-size: 24px;
             font-weight: 800;
-            color: var(--gold-bright);
+            color: var(--cyan);
         }
 
         .card-desc {
@@ -278,7 +322,7 @@
             padding: 8px 16px;
             border-radius: 999px;
             background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(245, 196, 24, 0.22);
+            border: 1px solid var(--border);
             font-size: 12px;
             letter-spacing: 1px;
             color: var(--muted);
@@ -288,7 +332,7 @@
 
         .ip-pill:hover {
             transform: translateY(-1px);
-            border-color: var(--border-bright);
+            border-color: var(--cyan);
         }
 
         .ip-pill strong {
@@ -307,7 +351,7 @@
 
         .info-box {
             background: var(--card-soft);
-            border: 1px solid rgba(245, 196, 24, 0.16);
+            border: 1px solid var(--border);
             border-radius: 16px;
             padding: 13px 14px;
             transition: transform 0.22s ease, border-color 0.22s ease;
@@ -315,7 +359,7 @@
 
         .info-box:hover {
             transform: translateY(-2px);
-            border-color: var(--border-bright);
+            border-color: var(--cyan);
         }
 
         .info-label {
@@ -331,7 +375,7 @@
             font-size: 13px;
             font-weight: 800;
             letter-spacing: 0.6px;
-            color: var(--gold);
+            color: var(--cyan);
             text-transform: uppercase;
             font-variant-numeric: tabular-nums;
         }
@@ -341,7 +385,7 @@
             font-size: 11.5px;
             font-weight: 700;
             letter-spacing: 0.6px;
-            color: var(--gold);
+            color: var(--cyan);
             margin: 14px 0 10px;
             font-variant-numeric: tabular-nums;
         }
@@ -359,13 +403,13 @@
         }
 
         .key-header .secure-tag {
-            color: var(--gold);
+            color: var(--cyan);
         }
 
         .key-box {
             position: relative;
             overflow: hidden;
-            background: #090702;
+            background: #110b21;
             border: 1px dashed var(--border-bright);
             border-radius: 18px;
             padding: 20px 14px;
@@ -384,7 +428,7 @@
             left: 0;
             width: 45%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 213, 46, 0.14), transparent);
+            background: linear-gradient(90deg, transparent, rgba(36, 210, 230, 0.16), transparent);
             animation: shimmerSweep 3.2s ease-in-out infinite;
             pointer-events: none;
         }
@@ -396,10 +440,11 @@
             font-size: 17px;
             font-weight: 700;
             letter-spacing: 1.5px;
-            color: var(--gold-bright);
+            color: var(--cyan);
             word-break: break-all;
         }
 
+        /* Animated Gradient Primary Button */
         .btn-primary {
             position: relative;
             overflow: hidden;
@@ -407,15 +452,17 @@
             padding: 16px;
             border: none;
             border-radius: 16px;
-            background: linear-gradient(180deg, #ffd838 0%, #eab308 100%);
-            color: #0b0801;
+            background: var(--grad);
+            background-size: 200% 200%;
+            color: #090814;
             font-size: 14px;
             font-weight: 800;
             letter-spacing: 1px;
             text-transform: uppercase;
             cursor: pointer;
-            box-shadow: 0 10px 26px rgba(245, 196, 24, 0.24);
-            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 10px 26px rgba(36, 210, 230, 0.24);
+            animation: gradientShift 4s ease infinite;
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease;
         }
 
         .btn-primary::after {
@@ -423,21 +470,21 @@
             position: absolute;
             top: 0;
             left: 0;
-            width: 38%;
+            width: 40%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
-            animation: shimmerSweep 2.8s ease-in-out infinite;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+            animation: shimmerSweep 2.4s ease-in-out infinite;
             pointer-events: none;
         }
 
         .btn-primary:hover:not(:disabled) {
-            transform: translateY(-2px) scale(1.01);
+            transform: translateY(-2px) scale(1.015);
             filter: brightness(1.06);
-            box-shadow: 0 14px 32px rgba(245, 196, 24, 0.36);
+            box-shadow: 0 14px 32px rgba(36, 210, 230, 0.38);
         }
 
         .btn-primary:active:not(:disabled) {
-            transform: scale(0.98);
+            transform: scale(0.97);
         }
 
         .btn-primary:disabled {
@@ -446,12 +493,14 @@
         }
 
         .btn-outline {
+            position: relative;
+            overflow: hidden;
             width: 100%;
             margin-top: 10px;
             padding: 15px 16px;
             border-radius: 16px;
-            background: rgba(34, 27, 8, 0.85);
-            border: 1px solid rgba(245, 196, 24, 0.24);
+            background: rgba(38, 26, 63, 0.85);
+            border: 1px solid var(--border);
             color: var(--text);
             font-size: 13.5px;
             font-weight: 800;
@@ -466,15 +515,27 @@
             transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
         }
 
+        .btn-outline::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 35%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(36, 210, 230, 0.14), transparent);
+            animation: shimmerSweep 3.8s ease-in-out infinite;
+            pointer-events: none;
+        }
+
         .btn-outline:hover {
-            transform: translateY(-2px);
-            border-color: var(--gold);
-            background: rgba(45, 35, 10, 0.95);
-            box-shadow: 0 8px 22px rgba(245, 196, 24, 0.14);
+            transform: translateY(-2px) scale(1.01);
+            border-color: var(--cyan);
+            background: rgba(49, 34, 80, 0.95);
+            box-shadow: 0 8px 22px rgba(123, 110, 246, 0.24);
         }
 
         .btn-outline:active {
-            transform: scale(0.98);
+            transform: scale(0.97);
         }
 
         .btn-outline svg {
@@ -486,14 +547,14 @@
         }
 
         .btn-outline:hover svg {
-            transform: scale(1.15);
+            transform: scale(1.18) rotate(-4deg);
         }
 
         .card-footer-note {
             margin-top: 16px;
             font-size: 11px;
             letter-spacing: 1px;
-            color: #7d755c;
+            color: #7c7899;
             text-transform: uppercase;
         }
 
@@ -502,7 +563,7 @@
             text-align: center;
             font-size: 11px;
             letter-spacing: 1.6px;
-            color: #5c5540;
+            color: #625e7d;
             text-transform: uppercase;
             font-weight: 700;
         }
@@ -568,9 +629,15 @@
                 <img src="./assets/logo.png" alt="Logo" class="mini-logo">
                 <span class="brand-name">ALPHA X MODZ</span>
             </div>
-            <div class="status-pill">
-                <span class="dot"></span>
-                SYSTEM ONLINE
+            <div class="top-controls">
+                <button class="music-btn" id="musicBtn" type="button" onclick="toggleBackgroundMusic()">
+                    <span id="musicIcon">♪</span>
+                    <span id="musicLabel">MUSIC</span>
+                </button>
+                <div class="status-pill">
+                    <span class="dot"></span>
+                    ONLINE
+                </div>
             </div>
         </div>
 
@@ -586,7 +653,7 @@
         <div class="card">
             <div class="badge-top">
                 <span class="dot"></span>
-                GENERATION SUCCESS
+                SECURE VERIFICATION
             </div>
 
             <h2>Generation Success!</h2>
@@ -649,7 +716,7 @@
         <div class="error-card">
             <div class="error-icon">🚫</div>
             <div class="error-title">Access Denied</div>
-            <p style="color:#b89c9c; font-size:14px; line-height:1.55; margin:0;">
+            <p style="color:#c5a8b8; font-size:14px; line-height:1.55; margin:0;">
                 Direct access is not allowed. Please complete the official steps to generate your 5-hour key.
             </p>
             <button class="btn-red" onclick="location.href='steps.html'">RETURN TO STEPS</button>
@@ -666,6 +733,84 @@
     let currentIP = null;
     let currentBlock = null;
     let countdownInterval = null;
+
+    // Ambient Background Music (Web Audio API)
+    let audioCtx = null;
+    let musicInterval = null;
+    let isMusicPlaying = false;
+    const AMBIENT_CHORDS = [
+        [146.83, 220.00, 261.63], // Dm7
+        [130.81, 196.00, 246.94], // Cmaj7
+        [116.54, 174.61, 220.00], // Bbmaj7
+        [110.00, 164.81, 220.00]  // Am
+    ];
+    let chordIndex = 0;
+
+    function playAmbientChord(freqs) {
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+
+        freqs.forEach((freq) => {
+            const osc = audioCtx.createOscillator();
+            const filter = audioCtx.createBiquadFilter();
+            const gain = audioCtx.createGain();
+
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(freq, now);
+
+            filter.type = "lowpass";
+            filter.frequency.setValueAtTime(720, now);
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(0.025, now + 0.6);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.9);
+
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(now);
+            osc.stop(now + 3.0);
+        });
+    }
+
+    function toggleBackgroundMusic() {
+        const btn = document.getElementById("musicBtn");
+        const label = document.getElementById("musicLabel");
+
+        if (!isMusicPlaying) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass) return;
+
+            if (!audioCtx) {
+                audioCtx = new AudioContextClass();
+            }
+            if (audioCtx.state === "suspended") {
+                audioCtx.resume();
+            }
+
+            isMusicPlaying = true;
+            btn.classList.add("playing");
+            label.innerText = "ON";
+
+            playAmbientChord(AMBIENT_CHORDS[chordIndex % AMBIENT_CHORDS.length]);
+            chordIndex++;
+
+            musicInterval = setInterval(() => {
+                playAmbientChord(AMBIENT_CHORDS[chordIndex % AMBIENT_CHORDS.length]);
+                chordIndex++;
+            }, 3000);
+        } else {
+            isMusicPlaying = false;
+            btn.classList.remove("playing");
+            label.innerText = "MUSIC";
+
+            if (musicInterval) {
+                clearInterval(musicInterval);
+                musicInterval = null;
+            }
+        }
+    }
 
     function isAuthorizedAccess() {
         const urlParams = new URLSearchParams(window.location.search);
